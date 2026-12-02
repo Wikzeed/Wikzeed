@@ -30,6 +30,15 @@ Asistente de voz en español hecha en Python, que corre 24/7 en un servidor Linu
 - Visión: vigilancia con OpenCV + YOLOv8, ojos animados en pantalla que siguen tu cara y reconocimiento de gestos.
 - Más de **1.100 pruebas automáticas** con pytest.
 
+### [🏢 Agent Office: una oficina isométrica para mis agentes de IA](https://github.com/Wikzeed/agent-office)
+
+Dashboard web local que muestra mis sesiones de Claude Code como escritorios en una oficina isométrica: de un vistazo veo qué agente está trabajando, cuál espera mi respuesta y cuántos tokens gasta cada uno, en tiempo real.
+
+- Hooks de Claude Code → servidor Node.js con SQLite → actualizaciones en vivo por SSE → frontend React con la oficina dibujada en SVG.
+- **Privacidad por diseño:** el hook solo envía una lista blanca de metadatos (nunca prompts ni contenido de archivos) y nunca bloquea al agente.
+- Escucha solo en `127.0.0.1` y rechaza pedidos con otro `Host`, para protegerse de DNS rebinding.
+- TypeScript · Node.js · Express · React · SQLite · licencia MIT.
+
 ## 🧰 Herramientas
 
 ![Python](https://img.shields.io/badge/Python-3776AB?logo=python&logoColor=white)
@@ -37,6 +46,9 @@ Asistente de voz en español hecha en Python, que corre 24/7 en un servidor Linu
 ![Debian](https://img.shields.io/badge/Debian-A81D33?logo=debian&logoColor=white)
 ![Cisco](https://img.shields.io/badge/Cisco-1BA0D7?logo=cisco&logoColor=white)
 ![Flask](https://img.shields.io/badge/Flask-000000?logo=flask&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-3178C6?logo=typescript&logoColor=white)
+![Node.js](https://img.shields.io/badge/Node.js-5FA04E?logo=nodedotjs&logoColor=white)
+![React](https://img.shields.io/badge/React-20232A?logo=react&logoColor=61DAFB)
 ![OpenCV](https://img.shields.io/badge/OpenCV-5C3EE8?logo=opencv&logoColor=white)
 ![Git](https://img.shields.io/badge/Git-F05032?logo=git&logoColor=white)
 ![Tailscale](https://img.shields.io/badge/Tailscale-242424?logo=tailscale&logoColor=white)
@@ -69,6 +81,8 @@ I'm interested in networking, defensive cybersecurity, IoT and automation with P
 **[🛡️ Guard Patrol Control](https://github.com/Wikzeed/control-de-rondas)**: a web app in production for a private security company. Guards check in at each patrol point by scanning QR signs with their phones (nothing to install) and report issues with photos and audio. Supervisors track compliance on a dashboard and generate reports for clients. Secret QR tokens, server-side timestamps, HMAC-stored PINs, CSRF protection, rate limiting and security headers (CSP).
 
 **[🐱 Yayita](https://github.com/Wikzeed/yayita)**: a Spanish-speaking voice assistant in Python, running 24/7 on a Linux server at home. Offline wake word (Vosk), AI with fallbacks (Claude, Gemini and a local model with Ollama woken up by Wake-on-LAN), smart home control, computer vision (OpenCV + YOLOv8) and an action allowlist so the AI can never execute anything on its own. Firewall with nftables, remote access only through Tailscale, and 1,100+ automated tests.
+
+**[🏢 Agent Office](https://github.com/Wikzeed/agent-office)**: a local web dashboard that shows my Claude Code sessions as desks in an isometric office, so I can see at a glance which agent is working, which one is waiting for me and how many tokens each one uses, in real time. Claude Code hooks → Node.js server with SQLite → live updates over SSE → React frontend drawn in SVG. Privacy by design: the hook only sends an allowlist of metadata (never prompts or file contents), and the server listens on localhost only with Host checks against DNS rebinding. TypeScript · React · MIT license.
 
 ### 🗣️ Languages
 
