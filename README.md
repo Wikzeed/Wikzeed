@@ -36,7 +36,9 @@ Dashboard web local que muestra mis sesiones de Claude Code como escritorios en 
 
 - Hooks de Claude Code → servidor Node.js con SQLite → actualizaciones en vivo por SSE → frontend React con la oficina dibujada en SVG.
 - **Privacidad por diseño:** el hook solo envía una lista blanca de metadatos (nunca prompts ni contenido de archivos) y nunca bloquea al agente.
-- Escucha solo en `127.0.0.1` y rechaza pedidos con otro `Host`, para protegerse de DNS rebinding.
+- Desde la oficina puedo **retomar una sesión** (abre la Terminal con `claude --resume`) o **lanzar un agente nuevo** en uno de mis proyectos.
+- **Abrir terminales desde una página web es delicado**, así que está blindado: los endpoints solo reciben ids (nunca rutas ni comandos), se ejecuta con `execFile` sin shell, se verifican Origin y Host, se exige un token secreto distinto en cada arranque y hay tests, incluida una prueba real de inyección de comandos.
+- Escucha solo en `127.0.0.1` y corre como servicio de macOS (LaunchAgent): arranca solo y se reinicia si se cae.
 - TypeScript · Node.js · Express · React · SQLite · licencia MIT.
 
 ## 🧰 Herramientas
@@ -82,7 +84,7 @@ I'm interested in networking, defensive cybersecurity, IoT and automation with P
 
 **[🐱 Yayita](https://github.com/Wikzeed/yayita)**: a Spanish-speaking voice assistant in Python, running 24/7 on a Linux server at home. Offline wake word (Vosk), AI with fallbacks (Claude, Gemini and a local model with Ollama woken up by Wake-on-LAN), smart home control, computer vision (OpenCV + YOLOv8) and an action allowlist so the AI can never execute anything on its own. Firewall with nftables, remote access only through Tailscale, and 1,100+ automated tests.
 
-**[🏢 Agent Office](https://github.com/Wikzeed/agent-office)**: a local web dashboard that shows my Claude Code sessions as desks in an isometric office, so I can see at a glance which agent is working, which one is waiting for me and how many tokens each one uses, in real time. Claude Code hooks → Node.js server with SQLite → live updates over SSE → React frontend drawn in SVG. Privacy by design: the hook only sends an allowlist of metadata (never prompts or file contents), and the server listens on localhost only with Host checks against DNS rebinding. TypeScript · React · MIT license.
+**[🏢 Agent Office](https://github.com/Wikzeed/agent-office)**: a local web dashboard that shows my Claude Code sessions as desks in an isometric office, so I can see at a glance which agent is working, which one is waiting for me and how many tokens each one uses, in real time. Claude Code hooks → Node.js server with SQLite → live updates over SSE → React frontend drawn in SVG. Privacy by design: the hook only sends an allowlist of metadata (never prompts or file contents). From the office I can resume a session (`claude --resume` in a new Terminal) or launch a new agent, hardened because opening terminals from a web page is risky: endpoints only take ids, `execFile` without a shell, Origin/Host checks, a per-boot secret token, and tests including a real command-injection test. Runs as a macOS LaunchAgent, localhost only. TypeScript · React · MIT license.
 
 ### 🗣️ Languages
 
